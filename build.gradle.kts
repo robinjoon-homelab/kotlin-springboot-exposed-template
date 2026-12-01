@@ -37,6 +37,13 @@ val renderedUiDir = layout.buildDirectory.dir("rendered-ui")
 
 dependencies {
     implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
+    // The Spring Boot 4.1.3 BOM still manages Tomcat 11.0.27.
+    constraints {
+        val tomcatVersion = "11.0.29"
+        listOf("core", "el", "jasper", "websocket").forEach { module ->
+            implementation("org.apache.tomcat.embed:tomcat-embed-$module:$tomcatVersion")
+        }
+    }
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
     implementation("org.springframework.boot:spring-boot-starter-security")
