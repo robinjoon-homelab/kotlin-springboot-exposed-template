@@ -31,7 +31,7 @@ kotlin {
     }
 }
 
-val exposedVersion = "1.5.0"
+val exposedVersion = "1.6.1"
 val snippetsDir = layout.buildDirectory.dir("generated-snippets")
 val renderedUiDir = layout.buildDirectory.dir("rendered-ui")
 
