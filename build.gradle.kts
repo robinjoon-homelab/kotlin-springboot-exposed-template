@@ -37,6 +37,8 @@ val renderedUiDir = layout.buildDirectory.dir("rendered-ui")
 
 dependencies {
     implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
+    // Spring Boot 4.1.3 still manages Netty 4.2.20.Final.
+    implementation(platform("io.netty:netty-bom:4.2.22.Final"))
     // The Spring Boot 4.1.3 BOM still manages Tomcat 11.0.27.
     constraints {
         val tomcatVersion = "11.0.29"
